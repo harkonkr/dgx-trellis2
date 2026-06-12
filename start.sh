@@ -25,7 +25,13 @@ conda activate trellis2
 export HF_HOME="models"
 
 # Work-around for PTXAS bug
-export TRITON_PTXAS_PATH="$(which ptxas)"
+PTXAS_PATH="$(which ptxas)"
+if [ -z "$PTXAS_PATH" ] && [ -x "/usr/local/cuda/bin/ptxas" ]; then
+    PTXAS_PATH="/usr/local/cuda/bin/ptxas"
+fi
+if [ -n "$PTXAS_PATH" ]; then
+    export TRITON_PTXAS_PATH="$PTXAS_PATH"
+fi
 
 # Log in to HuggingFace if required to download the models
 DIR="$PWD/models/hub"
